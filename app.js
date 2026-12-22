@@ -330,7 +330,7 @@ function showSajoLoader(text = "Sajo AI is analyzing document...") {
         }
         function renderDashboardCards() {
             let arr = Object.values(JSON.parse(localStorage.getItem("saved_invoices_history")) || {}).sort((a,b) => b.timestamp - a.timestamp);
-            let df = document.getElementById("dashDealerFilter")?.value || "", dtf = document.getElementById("dashDateFilter")?.value || "", sf = document.getElementById("dashSearchInput")?.value || "".toLowerCase(), html = "";
+            let df = document.getElementById("dashDealerFilter")?.value || "", dtf = document.getElementById("dashDateFilter")?.value || "", sf = (document.getElementById("dashSearchInput")?.value || "").toLowerCase(), html = "";
             arr.forEach(d => {
                 if(df !== "ALL" && d.dealerId !== df) return;
                 if(dtf) { let p = d.currentDate.split('/'); if(p.length===3 && `${p[2]}-${p[1]}-${p[0]}` !== dtf) return; }
@@ -497,10 +497,10 @@ function showSajoLoader(text = "Sajo AI is analyzing document...") {
         function loadInvoice(inv) {
             let data = (JSON.parse(localStorage.getItem("saved_invoices_history")) || {})[inv];
             if(!data) return;
-            document.getElementById("dealerSelect")?.value || ""=data.dealerId||""; updateDealerInfo();
+            if (document.getElementById("dealerSelect")) document.getElementById("dealerSelect").value = data.dealerId || ""; updateDealerInfo();
             document.getElementById("gstRate").value=data.gstRate; document.getElementById("inclusiveGst").checked=data.inclusiveGst;
-            document.getElementById("customerDetails").value=data.customerDetails; document.getElementById("invoiceNo")?.value || ""=data.invoiceNo;
-            document.getElementById("currentDate")?.value || ""=data.currentDate; document.getElementById("tvsToggle").checked=data.tvsToggle;
+            document.getElementById("customerDetails").value=data.customerDetails; if (document.getElementById("invoiceNo")) document.getElementById("invoiceNo").value = data.invoiceNo || "";
+            if (document.getElementById("currentDate")) document.getElementById("currentDate").value = data.currentDate || ""; document.getElementById("tvsToggle").checked=data.tvsToggle;
             toggleTVSStamp(); document.getElementById("dpAmount").value=data.dpAmount;
             document.getElementById("itemBody").innerHTML=""; rowCount=0;
             (data.items||[]).forEach(i => { if (document.getElementById("itemBody")) addRow(); let tr=document.getElementById("itemBody").lastElementChild; tr.querySelector("textarea").value=i.desc; tr.querySelector(".qty").value=i.qty; tr.querySelector(".rate").value=i.rate; });
